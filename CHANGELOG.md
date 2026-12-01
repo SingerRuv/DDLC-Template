@@ -6,6 +6,24 @@ y el versionado [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-11-30
+
+### Corregido
+- **Modo desarrollador en los builds:** `config.developer` pasa a `"auto"` en
+  `game/definitions/definitions.rpy`. Antes el `define ... = True` (init 0) pisaba
+  el `False` que deja el SDK en los builds, y el juego publicado salía con el hub
+  de Plugins, la consola de debug, el rollback y la sección de actualizaciones
+  visibles. Con `"auto"` queda en `False` en el build del launcher y en `True` en
+  el checkout.
+- **`build.package` sin `"all"`:** el ZIP del launcher salía sin `game/` ni
+  `script_version.txt` (solo el runtime de Ren'Py), o sea sin juego. Se agregó
+  `all` a los file lists del paquete.
+- **Anti-cheat:** el token lo genera el template una sola vez, en `label start`.
+  La receta anterior (setear `persistent.anticheat` en el capítulo) dejaba el
+  local en `0`, y `label after_load` expulsaba al jugador de todos sus saves.
+- **Build:** las fuentes `.rpy` de las traducciones ya no se empaquetan (iban
+  antes que `build.classify('**.rpy', None)` y ganaban por orden).
+
 ## [2.1.0] - 2026-11-20
 
 ### Agregado

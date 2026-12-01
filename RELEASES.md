@@ -5,6 +5,21 @@ El historial detallado está en [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
+## 2.1.1 — 2026-11-30
+
+### Corregido
+- **Modo desarrollador:** el template declara `config.developer` en `"auto"`, así
+  que el build del launcher sale con las herramientas de desarrollo apagadas (hub
+  de Plugins, consola de debug, rollback y sección de actualizaciones). Si
+  publicás tu mod como ZIP sobre DDLC, ponelo en `False` a mano.
+- **Distribución:** el paquete del launcher no incluía el juego. Ahora el ZIP
+  lleva `game/` y `script_version.txt`.
+- **Anti-cheat:** seguir la receta documentada rompía todos los saves. Ahora el
+  token lo genera el template una sola vez y no hay que tocar nada.
+- **Build:** las fuentes `.rpy` de las traducciones ya no viajan en el ZIP.
+
+---
+
 ## 2.1.0 — 2026-11-20
 
 ### Agregado
