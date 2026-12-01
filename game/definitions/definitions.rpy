@@ -1,9 +1,9 @@
 # ¡Este archivo define cosas importantes para tu juego!
 
 # Activa las herramientas de desarrollador de Ren'Py (el hub de Plugins, entre
-# otras). Igual que Bronya: acá queda en True mientras desarrollás; al empaquetar
-# tu mod, ponelo en False.
-define config.developer = True
+# otras). "auto" = True mientras desarrollás, False en los builds publicados.
+# Si publicás tu mod como ZIP sobre DDLC (sin build), ponelo en False a mano.
+define config.developer = "auto"
 
 # Si se permiten cuadrículas incompletas en el juego.
 define config.allow_underfull_grids = True

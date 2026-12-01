@@ -5,7 +5,8 @@ código. Cada plugin es una carpeta autocontenida dentro de
 `game/plugins/`, y el hub lo descubre y muestra automáticamente.
 
 > Dev-only: el botón **Plugins** del menú principal solo aparece con
-> `config.developer = True` (se oculta solo al publicar el juego).
+> `config.developer = True` (el template lo declara en `"auto"`, así que se
+> oculta solo en los builds del launcher).
 
 ## Estructura
 

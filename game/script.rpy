@@ -4,10 +4,11 @@
 
 label start:
 
-    # Este label configura el número anti-cheat del juego.
-    # Se recomienda dejar esto tal cual y usar lo siguiente en tu guion:
-    #   $ persistent.anticheat = renpy.random.randint(X, Y)
-    #   X - El número mínimo | Y - El número máximo
+    # Token anti-cheat: lo genera el template una sola vez y no cambia más.
+    # El save guarda una copia (anticheat); si editás el save, deja de coincidir
+    # con persistent.anticheat y el juego te echa (ver label after_load).
+    # No lo cambies vos: si necesitás uno nuevo, usá otro nombre.
+    $ persistent.anticheat = persistent.anticheat or renpy.random.randint(1000, 9999)
     $ anticheat = persistent.anticheat
 
     # Esta variable pone el número de capítulo en 0 para usarlo en el mod.

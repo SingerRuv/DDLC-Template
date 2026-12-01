@@ -142,7 +142,7 @@ init python:
 
 init python:
     # Estas variables declaran los paquetes para compilar tu juego.
-    build.package("RyuModTemplate", 'zip', 'windows linux mac android renpy mod',
+    build.package("RyuModTemplate", 'zip', 'windows linux mac android renpy mod all',
         description="Ren'Py 8 Game")
 
     # Estas variables declaran los archivos que se crearan para tu juego empaquetado.
@@ -159,7 +159,6 @@ init python:
     build.classify("game/README.md", None)
     build.classify("game/**/README.md", None)
     build.classify("game/**.txt", "scripts all")
-    build.classify("game/tl/**", "scripts all") ## Carpeta de traducciones
 
     build.classify('**~', None)
     build.classify('**.bak', None)

@@ -3,10 +3,11 @@
 El hub es la pantalla **Plugins** del menú principal: un catálogo de herramientas
 de desarrollo, autocontenidas, que el template descubre solo.
 
-> Es **dev-only**: el botón aparece solo con `config.developer = True`. Igual
-> que Bronya, el template lo deja en `True` en `game/definitions/definitions.rpy`;
-> cuando empaquetés tu mod, ponelo en `False` (se ocultan el hub y la pestaña
-> Template Settings). Ver `game/definitions/menu_screens.rpy`.
+> Es **dev-only**: el botón aparece solo con `config.developer = True`. El
+> template lo declara en `"auto"` en `game/definitions/definitions.rpy`: queda en
+> `True` al desarrollar y en `False` en los builds del launcher (se ocultan el hub
+> y la pestaña Template Settings). Si publicás como ZIP sobre DDLC, ponelo en
+> `False` a mano. Ver `game/definitions/menu_screens.rpy`.
 
 ## Archivos
 
