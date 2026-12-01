@@ -109,7 +109,7 @@ en `mod_assets/audio/bgm/` y declaráralo en `game/definitions/music.rpy`.
 |---|---|
 | `chapter` | Capítulo actual (lo lee la historia y las herramientas) |
 | `persistent.playthrough` | Número de partida (0 = primera) |
-| `anticheat` | Valor anti-cheat; usar `$ persistent.anticheat = renpy.random.randint(X, Y)` |
+| `anticheat` | Copia local del token anti-cheat; la genera el template, no la toques |
 | `in_sayori_kill` | Marca la escena especial de Sayori; dejar como está |
 | `quick_menu` | Si el menú rápido está visible ahora mismo |
 | `allow_skipping` / `config.allow_skipping` | Si se puede saltar diálogo |

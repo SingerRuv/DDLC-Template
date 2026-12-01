@@ -2,9 +2,11 @@
 
 Todas las herramientas de desarrollo se abren desde el **hub de Plugins**, en el
 menú principal. El botón **Plugins** (arriba a la derecha) solo aparece con
-`config.developer = True`. Igual que Bronya, el template lo declara en `True` en
-`game/definitions/definitions.rpy`: acordate de ponerlo en `False` antes de
-empaquetar tu mod.
+`config.developer = True`. El template lo declara en `"auto"` en
+`game/definitions/definitions.rpy`: queda en `True` mientras desarrollás y en
+`False` en los builds hechos con el launcher de Ren'Py. Si publicás tu mod como
+ZIP sobre DDLC (sin pasar por el launcher), ponelo en `False` a mano antes de
+empaquetar.
 
 ## Hub de Plugins
 
