@@ -6,6 +6,25 @@ y el versionado [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [2.1.2] - 2026-12-11
+
+### Agregado
+- **Preferencias:** tarjetas de velocidad y volumen con título + valor, botones
+  −/+, barra y una vista previa que escribe al ritmo actual
+  (`game/preferences_blocks.rpy`). Cada mixer tiene su icono de mute.
+
+### Cambiado
+- **Preferencias:** las Opciones abren desde arriba (antes scrolleaban al fondo).
+- **Silenciar:** mutear un mixer ya no corta la pista (`stop_on_mute=False`) y el
+  volumen no baja a 0 (`preserve_volume_when_muted`). Mientras está muteado, la
+  barra y los botones −/+ se desactivan y atenúan.
+- **Ajustes del Template:** "Idioma" se muestra al lado de "Datos".
+
+### Corregido
+- **Menú principal:** el aviso "Actualizar vX" ya no mueve el resto de los botones.
+- **Migración:** los diálogos usan `gui/frame.png` (como las confirmaciones) y el
+  texto pasa a blanco con contorno rosa.
+
 ## [2.1.1] - 2026-11-30
 
 ### Corregido

@@ -5,6 +5,24 @@ El historial detallado está en [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
+## 2.1.2 — 2026-12-11
+
+### Cambiado
+- **Preferencias rediseñadas:** cada ajuste de velocidad y volumen es una
+  tarjeta con su valor, botones −/+, barra y una vista previa que escribe al
+  ritmo actual. Las Opciones abren desde arriba.
+- **Silenciar:** mutear un mixer ya no corta la música; solo baja el volumen y
+  al reactivarlo sigue desde donde iba. Mientras está muteado, la barra y los
+  botones −/+ se desactivan.
+- **Ajustes del Template:** "Idioma" aparece al lado de "Datos".
+
+### Corregido
+- **Menú principal:** el aviso de actualización ya no mueve los botones.
+- **Migración:** los diálogos usan el mismo panel (`frame.png`) y texto del
+  resto de la interfaz.
+
+---
+
 ## 2.1.1 — 2026-11-30
 
 ### Corregido
