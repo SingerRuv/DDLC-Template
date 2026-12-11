@@ -65,12 +65,9 @@ init -1 python:
 screen migracion_panel():
 
     frame:
-        style "migracion_borde"
+        style "migracion_frame"
 
-        frame:
-            style "migracion_frame"
-
-            transclude
+        transclude
 
 
 screen migracion_aviso(version, url):
@@ -214,17 +211,13 @@ screen migracion_reporte(reporte):
 # ESTILOS
 # ============================================================================
 
-style migracion_borde is frame:
+style migracion_frame is frame:
     xalign 0.5
     yalign 0.5
-    padding (6, 6)
-    background "#ec72a7"
-
-style migracion_frame is frame:
     xpadding 44
     ypadding 32
     xmaximum 980
-    background "#ffacd0"
+    background Frame("gui/frame.png", gui.confirm_frame_borders, tile=gui.frame_tile)
 
 style migracion_titulo is text:
     font "gui/font/RifficFree-Bold.ttf"
@@ -234,4 +227,5 @@ style migracion_titulo is text:
 
 style migracion_texto is text:
     size 24
-    color "#3b1f2b"
+    color "#ffffff"
+    outlines [(3, text_outline_color, 0, 0), (1, text_outline_color, 1, 1)]
