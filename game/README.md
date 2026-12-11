@@ -14,7 +14,7 @@ Mapa de la carpeta. Para el flujo de trabajo, ver [`docs/`](../docs/README.md).
 | `migracion/` | Sistema de migración de assets entre versiones del template (ver `migracion/README.md`) |
 | `tl/` | Traducciones; viene con español (ver `tl/README.md`) |
 | `python-packages/` | Librerías de Python de terceros (hoy solo `pypresence` 4.2.1, MIT). Ren'Py agrega la carpeta al `sys.path` sola |
-| `gui/` | Solo los assets **propios** del template (`gui/buttons/btn_example_*`). El resto de la interfaz se resuelve desde `images.rpa` y `fonts.rpa` |
+| `gui/` | Solo los assets **propios** del template (`gui/buttons/btn_example_*` y los iconos `add_btn` / `remove_btn` / `volume_*` de Opciones). El resto de la interfaz se resuelve desde `images.rpa` y `fonts.rpa` |
 | `saves/` | Partidas locales y persistentes. No se versiona |
 
 ## Archivos de la raíz de `game/`
@@ -23,6 +23,7 @@ Mapa de la carpeta. Para el flujo de trabajo, ver [`docs/`](../docs/README.md).
 |---|---|
 | `script.rpy` | Punto de entrada: `label start` y `label endgame` |
 | `screens.rpy` | Pantallas base: diálogo, guardado, ajustes, historial, confirmaciones, NVL, selector de idioma y Android |
+| `preferences_blocks.rpy` | Bloques reusables de Opciones: tarjetas de velocidad (con preview tipo máquina de escribir) y de volumen |
 | `gui.rpy` | Colores, fuentes, tamaños y medidas de la interfaz |
 | `options.rpy` | Nombre, versión, música del menú, carpeta de guardado y configuración del build |
 | `*.rpa` | Assets oficiales de DDLC que aporta cada modder/jugador (`images`, `fonts`, `audio`). No se versionan |

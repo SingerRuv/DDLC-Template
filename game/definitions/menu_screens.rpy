@@ -318,7 +318,7 @@ screen main_menu():
 # MENÚ DE PAUSA (game_menu)
 # ============================================================================
 
-screen game_menu(title, scroll=None):
+screen game_menu(title, scroll=None, yinitial=1.0):
 
     # Anade los fondos.
     if main_menu:
@@ -347,7 +347,7 @@ screen game_menu(title, scroll=None):
                         scrollbars "vertical"
                         mousewheel True
                         draggable True
-                        yinitial 1.0
+                        yinitial yinitial
 
                         side_yfill True
 

@@ -548,78 +548,65 @@ screen ddlc_preferences():
     null height (4 * gui.pref_spacing)
 
     hbox:
-        style_prefix "slider"
         box_wrap True
+        spacing 16
 
         vbox:
+            spacing 16
 
-            hbox:
-                label _("Text Speed")
+            # _() solo marca el string; la traduccion real la hace el
+            # displayable al mostrarlo. Como aca armamos el texto con %,
+            # traducimos las etiquetas antes para que no queden en ingles.
+            $ _ts_label = renpy.translation.translate_string(_("Text Speed"))
+            $ _af_label = renpy.translation.translate_string(_("Auto-Forward Time"))
 
-                null width 5
+            use speed_pref_block(
+                "%s: %dms" % (_ts_label, text_speed_bar.get_ms()),
+                text_speed_bar,
+                _ts_label,
+                slower=Function(bump_text_speed, 10),
+                faster=Function(bump_text_speed, -10),
+                pause=1.5,
+            )
 
-                text str(preferences.text_cps) style "value_text"
-
-            #bar value Preference("text speed")
-            bar value FieldValue(_preferences, "text_cps", range=180, max_is_zero=False, style="slider", offset=20)
-
-            hbox:
-                label _("Auto-Forward Time")
-
-                null width 5
-
-                text str(round(preferences.afm_time)) style "value_text"
-
-            bar value Preference("auto-forward time")
+            use speed_pref_block(
+                "%s: %d" % (_af_label, auto_forward_bar.get_value()),
+                auto_forward_bar,
+                _af_label,
+                slower=Function(bump_auto_forward, 1),
+                faster=Function(bump_auto_forward, -1),
+                pause=((auto_forward_bar.get_value() * len(_af_label) / 250.0) if auto_forward_bar.get_value() else None),
+            )
 
         vbox:
+            spacing 16
 
             if config.has_music:
-                hbox:
-                    label _("Music Volume")
-
-                    null width 5
-
-                    text str(round(preferences.get_mixer("music") * 100)) style "value_text"
-
-                hbox:
-                    bar value Preference("music volume")
+                use volume_pref_block(_("Music Volume"), "music")
 
             if config.has_sound:
-
-                hbox:
-                    label _("Sound Volume")
-
-                    null width 5
-
-                    text str(round(preferences.get_mixer("sfx") * 100)) style "value_text"
-
-                hbox:
-                    bar value Preference("sound volume")
-
-                    if config.sample_sound:
-                        textbutton _("Test") action Play("sound", config.sample_sound)
+                use volume_pref_block(
+                    _("Sound Volume"),
+                    "sfx",
+                    sample_action=Play("sound", config.sample_sound) if config.sample_sound else None,
+                )
 
             if config.has_voice:
-                hbox:
-                    label _("Voice Volume")
-
-                    null width 5
-
-                    text str(round(preferences.get_mixer("voice") * 100)) style "value_text"
-
-                hbox:
-                    bar value Preference("voice volume")
-
-                    if config.sample_voice:
-                        textbutton _("Test") action Play("voice", config.sample_voice)
+                use volume_pref_block(
+                    _("Voice Volume"),
+                    "voice",
+                    sample_action=Play("voice", config.sample_voice) if config.sample_voice else None,
+                )
 
             if config.has_music or config.has_sound or config.has_voice:
-                null height gui.pref_spacing
+                $ _mute_bg = Frame((Transform("gui/frame.png", matrixcolor=TintMatrix("#ffd0e4")) if all_muted() else "gui/frame.png"), gui.frame_borders, tile=gui.frame_tile)
+                frame:
+                    style "mute_all_box"
+                    background _mute_bg
 
-                textbutton _("Mute All"):
-                    action Preference("all mute", "toggle")
-                    style "mute_all_button"
+                    textbutton _("Mute All"):
+                        action Preference("all mute", "toggle")
+                        style "mute_all_button"
 
     null height (4 * gui.pref_spacing)
 
@@ -782,7 +769,7 @@ screen preferences():
 
     default ddlc_settings = True
 
-    use game_menu(_("Settings"), scroll="viewport"):
+    use game_menu(_("Settings"), scroll="viewport", yinitial=0.0):
 
         vbox:
             xoffset 50
@@ -828,7 +815,12 @@ style slider_button_text is gui_button_text
 style slider_pref_vbox is pref_vbox
 
 style mute_all_button is check_button
-style mute_all_button_text is check_button_text
+style mute_all_button_text is check_button_text:
+    font "gui/font/RifficFree-Bold.ttf"
+    size 22
+    color "#ffffff"
+    hover_color "#ffe1f0"
+    outlines [(3, "#b59", 0, 0), (1, "#b59", 1, 1)]
 
 style pref_label:
     top_margin gui.pref_spacing
