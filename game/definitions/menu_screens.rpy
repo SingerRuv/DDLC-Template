@@ -144,7 +144,10 @@ screen main_navigation():
 
             xpos gui.navigation_xpos
             xoffset -50
-            yalign 0.8
+            # Anclado abajo: el aviso de actualizacion (arriba) crece hacia
+            # arriba y no mueve el resto de los botones.
+            ypos 0.86
+            yanchor 1.0
 
             spacing gui.navigation_spacing
 
