@@ -713,28 +713,11 @@ screen template_preferences():
                 no_action=Hide("confirm")):
                 text_style "navigation_button_text"
 
-        # La sección de actualizaciones solo aplica a proyectos que traen el
-        # manifest del template (un mod derivado de un release) y en modo dev.
-        if mg_hay_manifest() and config.developer:
-            vbox:
-                xsize TP_COL_B
-                style_prefix "name"
-                label _("Updates")
-
-                null height 3
-
-                # Busca una versión nueva del template y ofrece migrar tus assets.
-                textbutton _("Check for Updates") action Function(mg_buscar_manual):
-                    text_style "navigation_button_text"
-
-    null height (4 * gui.pref_spacing)
-
-    hbox:
-        box_wrap True
-
+        # Idioma a la derecha de Datos, en la misma fila.
         if enable_languages and translations:
             vbox:
-                xsize TP_COL_A
+                xsize TP_COL_B
+                xoffset 90
                 style_prefix "radio"
                 label _("Language")
                 hbox:
@@ -750,7 +733,21 @@ screen template_preferences():
                                     textbutton tlname:
                                         action Language(tlid)
         else:
-            null width TP_COL_A
+            null width TP_COL_B
+
+        # La sección de actualizaciones solo aplica a proyectos que traen el
+        # manifest del template (un mod derivado de un release) y en modo dev.
+        if mg_hay_manifest() and config.developer:
+            vbox:
+                xsize TP_COL_C
+                style_prefix "name"
+                label _("Updates")
+
+                null height 3
+
+                # Busca una versión nueva del template y ofrece migrar tus assets.
+                textbutton _("Check for Updates") action Function(mg_buscar_manual):
+                    text_style "navigation_button_text"
 
 ## Pantalla preferences ##########################################################
 ##
