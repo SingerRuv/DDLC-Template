@@ -308,7 +308,7 @@ translate spanish strings:
 
     # game/screens.rpy:768
     old "Auto-Forward Time"
-    new "Tiempo de Avance Automático"
+    new "Tiempo de Autoavance"
 
     # game/screens.rpy:780
     old "Music Volume"

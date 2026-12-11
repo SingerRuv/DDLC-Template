@@ -35,6 +35,18 @@ define config.main_menu_music = audio.t1
 # quieras de music.rpy. Para desactivarla, pon None.
 define config.game_menu_music = audio.t9
 
+# Silenciar un mixer (el icono de parlante o "Silenciar Todo") no debe cortar
+# la pista: Ren'Py por defecto detiene los canales del mixer (stop_on_mute) y
+# al desilenciar la musica arranca de nuevo. Aca lo apagamos, asi silenciar
+# solo baja el volumen y al volver sigue desde donde iba.
+init 1701 python:
+    for _canal in renpy.audio.audio.all_channels:
+        _canal.stop_on_mute = False
+
+# Mantiene el volumen guardado mientras el mixer esta silenciado: la barra y
+# el porcentaje no bajan a 0 al mutear (solo cambia el icono del parlante).
+define config.preserve_volume_when_muted = True
+
 # Estas variables controlan los efectos de transicion al entrar y salir
 # de un menu.
 #   config.enter_transition controla el efecto al entrar al menu del juego.
