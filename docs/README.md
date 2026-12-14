@@ -1,7 +1,7 @@
 # Documentación
 
 Guías para modders que usan **Ryu Mod Template**. Todo está en
-español y asume Ren'Py 8.5.x.
+español y asume Ren'Py 8.5.x o superior.
 
 ## Por dónde empezar
 

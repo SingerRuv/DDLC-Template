@@ -77,7 +77,7 @@ Requiere los permisos de almacenamiento (ya configurados en `options.rpy`).
 
 ## Instalación
 
-1. Instalá **Ren'Py 8.5.x**.
+1. Instalá **Ren'Py 8.5.x o superior**.
 2. Copiá esta carpeta dentro de `renpy-8.5.x-sdk/Proyectos/` (o donde tengas tus proyectos).
 3. **Aportá los assets** de tu copia de DDLC (`audio.rpa`, `fonts.rpa`, `images.rpa`)
    a la carpeta `game/` (ver sección "Assets oficiales").

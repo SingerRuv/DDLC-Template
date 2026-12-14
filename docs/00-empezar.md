@@ -4,7 +4,7 @@ Esta guía lleva un proyecto vacío a "arranca y puedo probar mi primera escena"
 
 ## 1. Requisitos
 
-- **Ren'Py 8.5.x** (el template se probó con 8.5.3).
+- **Ren'Py 8.5.x o superior** (probado en 8.5.3 y 8.6.3).
 - **Doki Doki Literature Club** (versión PC), para aportar los assets oficiales.
 
 > [!WARNING]
