@@ -6,7 +6,7 @@
 
 Basado en el [DDLC Mod Template 2.0](https://github.com/Bronya-Rand/DDLCModTemplate2.0) de Azariel "Bronya Rand" Del Carmen (bronya_rand).
 
-`Ren'Py 8.5.3` · `Python 3.12` · `Windows / macOS / Linux / Android`
+`Ren'Py 8.5.3 o superior` · `Python 3.12` · `Windows / macOS / Linux / Android`
 
 </div>
 
@@ -68,7 +68,7 @@ Requiere los permisos de almacenamiento (ya configurados en `options.rpy`).
 
 ## Requisitos
 
-- **[Ren'Py 8.5.x](https://www.renpy.org/latest.html)** (probado en 8.5.3).
+- **[Ren'Py 8.5.x o superior](https://www.renpy.org/latest.html)** (probado en 8.5.3 y 8.6.3). Compatibilidad con 8.5.x vía `config.script_version = (8, 5)`.
 - **[Doki Doki Literature Club](https://ddlc.moe/)** (PC), para los assets oficiales.
 
 > [!WARNING]

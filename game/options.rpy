@@ -11,6 +11,13 @@ define gui.show_name = True
 # Esto controla el numero de version de tu juego.
 define config.version = "2.1.2"
 
+# Pin de compatibilidad: mantiene el comportamiento de 8.5.x aunque el juego
+# corra en 8.6.x o mas nuevas (say_layer='screens', audio scan en init 0,
+# glsl_version=100 por default, no buscar en directorios extra, etc.). Es una
+# tupla, no un string. Si lo sacas, el template asume el comportamiento nuevo
+# de la version de Ren'Py que estes usando.
+define config.script_version = (8, 5)
+
 # Esto controla el nombre del build al empaquetar tu juego
 # en el Launcher de Ren'Py.
 # Nota:
@@ -166,6 +173,13 @@ init python:
     # Asegurate de anadir 'all' a tu build.classify si planeas
     # compilar tu juego en Android, como en este ejemplo.
     #   Ejemplo: build.classify("game/**.pdf", "scripts all")
+
+    # 8.6.3: claves privadas de update (ML-DSA y ECDSA). Sin esto se empaquetan
+    # con el juego y se filtran al publicar. Va antes de cualquier otro classify
+    # que pudiera matchear '*.pem'.
+    build.classify("update_mldsa.pem", None)
+    build.classify("update.pem", None)
+
     build.classify("game/presplash.png", "scripts all")
     build.classify("game/**.rpyc", "scripts all")
     build.classify("game/README.md", None)
