@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ryu Mod Template</title>
+  <meta name="description" content="Plantilla de mods para Doki Doki Literature Club. Interfaz, sprites, transiciones y menús listos para que solo escribas tu historia.">
+  <meta name="author" content="Ryu Mod Template">
+  <meta name="theme-color" content="#0a0f0d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://SingerRuv.github.io/DDLC-Template/">
+  <link rel="alternate" hreflang="es" href="https://SingerRuv.github.io/DDLC-Template/">
+  <link rel="alternate" hreflang="en" href="https://SingerRuv.github.io/DDLC-Template/en/">
+  <link rel="alternate" hreflang="x-default" href="https://SingerRuv.github.io/DDLC-Template/">
+  <meta property="og:site_name" content="Ryu Mod Template">
+  <meta property="og:locale" content="es">
+  <meta property="og:locale:alternate" content="en">
+  <meta property="og:title" content="Ryu Mod Template">
+  <meta property="og:description" content="Plantilla de mods para Doki Doki Literature Club. Interfaz, sprites, transiciones y menús listos para que solo escribas tu historia.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://SingerRuv.github.io/DDLC-Template/">
+  <meta property="og:image" content="https://SingerRuv.github.io/DDLC-Template/static/img/og-cover.jpg">
+  <meta property="og:image:alt" content="Ryu Mod Template, plantilla de mods para Doki Doki Literature Club">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ryu Mod Template">
+  <meta name="twitter:description" content="Plantilla de mods para Doki Doki Literature Club. Interfaz, sprites, transiciones y menús listos para que solo escribas tu historia.">
+  <meta name="twitter:image" content="https://SingerRuv.github.io/DDLC-Template/static/img/og-cover.jpg">
+  <link rel="icon" href="/DDLC-Template/static/img/ryu-logo.png" type="image/png" sizes="160x160">
+  <link rel="apple-touch-icon" href="/DDLC-Template/static/img/ryu-logo.png">
+  <link rel="preload" href="/DDLC-Template/static/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/DDLC-Template/static/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/DDLC-Template/static/css/style.css?v=20">
+  <script>document.documentElement.classList.add('js');</script>
+  
+</head>
+<body id="top">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <p class="visually-hidden" id="languageStatus" aria-live="polite">Idioma actualizado</p>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-sprites" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="8" r="3.2"/><path d="M4.5 20c0-3.6 2.9-6 6.5-6 1.2 0 2.3.3 3.2.8"/><path d="M19 12.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>
+    </symbol>
+    <symbol id="icon-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l2 5.4L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.4z"/><path d="M19 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>
+    </symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h6M14 6h6M4 12h10M18 12h2M4 18h3M11 18h9"/><circle cx="12" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><path d="M17.5 4.5l1 1 2-2"/>
+    </symbol>
+    <symbol id="icon-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18" r=".9" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17L17 7M9 7h8v8"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4.5h6a3 3 0 0 1 3 3V20a3 3 0 0 0-3-3H4z"/><path d="M20 4.5h-6a3 3 0 0 0-3 3V20a3 3 0 0 1 3-3h6z"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.6l2.78 5.63 6.22.9-4.5 4.38 1.06 6.19L12 16.78 6.44 19.7l1.06-6.19L3 9.13l6.22-.9z"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <a class="brand" href="/DDLC-Template/#inicio" aria-label="Ryu Mod Template">
+        <img class="brand-logo" src="/DDLC-Template/static/img/ryu-logo.png" alt="" width="42" height="42" decoding="async">
+        <span class="brand-text">Ryu Mod Template<small>PLANTILLA DE MODS DDLC</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="/DDLC-Template/#proyecto" data-spy="proyecto">Proyecto</a>
+        <a href="/DDLC-Template/#features" data-spy="features">Características</a>
+        <a href="/DDLC-Template/#empezar" data-spy="empezar">Empezar</a>
+        <a href="/DDLC-Template/#faq" data-spy="faq">FAQ</a>
+        
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <a href="/DDLC-Template/" lang="es" hreflang="es" aria-current="true">ES</a>
+          <span aria-hidden="true">/</span>
+          <a href="/DDLC-Template/en/" lang="en" hreflang="en">EN</a>
+        </div>
+        <a class="btn btn-sm btn-primary nav-cta" href="https://github.com/SingerRuv/DDLC-Template" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+          GitHub
+        </a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú" data-label-open="Abrir menú" data-label-close="Cerrar menú">
+        <svg class="icon menu-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        <svg class="icon menu-close" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-noise"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Plantilla para Doki Doki Literature Club</p>
+          <h1>Tu mod<br>empieza <span class="glitch" data-text="aquí">aquí</span><span class="accent">.</span></h1>
+          <p class="lead">La interfaz, los sprites y los sistemas de DDLC ya están resueltos. Solo te queda escribir la historia.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/SingerRuv/DDLC-Template" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+              Ver en GitHub
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-external"></use></svg>
+            </a>
+            <a class="btn btn-ghost" href="#features">Explorar características</a>
+          </div>
+          <ul class="hero-tags">
+            <li>Ren'Py 8.5</li>
+            <li>Python 3.12</li>
+            <li>Win · macOS · Linux · Android</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="code-card" id="codeCard">
+            <div class="code-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="file">game/script.rpy</span>
+              <span class="live" aria-hidden="true"><i></i> en vivo</span>
+            </div>
+            <div class="code-body">
+              <pre class="code" id="codeOutput" aria-live="off" aria-label="Código de ejemplo de Ren’Py" tabindex="0"><span class="ln"><span class="cmd kw">label</span> <span class="arg">start:</span></span>
+<span class="ln"><span class="cmd ">scene</span> <span class="arg">bg club_day with fade</span></span>
+<span class="ln"><span class="cmd ">show</span> <span class="arg">sayori 2b at t41</span></span>
+<span class="ln"><span class="cmd str">s</span> <span class="arg">&quot;¡Bienvenido al club!&quot;</span></span>
+</pre>
+            </div>
+            <div class="chips" role="group" aria-label="Prueba una escena">
+              
+              <button class="chip is-active" type="button" data-scenario="0" aria-pressed="true">Escena</button>
+              
+              <button class="chip" type="button" data-scenario="1" aria-pressed="false">Transición</button>
+              
+              <button class="chip" type="button" data-scenario="2" aria-pressed="false">Efecto</button>
+              
+              <span class="chips-hint">selecciona para probar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#proyecto" aria-label="Ir a la siguiente sección"><span></span></a>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>SPRITES COMPOSITE</span><i>◆</i><span>TRANSFORMS</span><i>◆</i><span>TRANSICIONES</span><i>◆</i><span>MENÚS</span><i>◆</i><span>EFECTOS</span><i>◆</i><span>ANDROID</span><i>◆</i><span>MIGRACIÓN</span><i>◆</i>
+        <span>SPRITES COMPOSITE</span><i>◆</i><span>TRANSFORMS</span><i>◆</i><span>TRANSICIONES</span><i>◆</i><span>MENÚS</span><i>◆</i><span>EFECTOS</span><i>◆</i><span>ANDROID</span><i>◆</i><span>MIGRACIÓN</span><i>◆</i>
+      </div>
+    </div>
+
+    <section class="repo-strip" aria-label="Estado del proyecto">
+      <div class="container repo-inner">
+        <div class="repo-version">
+          <span class="repo-badge" data-stat="version">v2.1.2</span>
+          <span class="repo-release-date" data-stat="release-date">11 Dic 2026</span>
+          
+          <span class="repo-updated">
+            <time datetime="2026-12-15T14:01:07+00:00" title="15 Dic 2026" data-stat="updated">
+              Actualizado hace 0 minutos
+            </time>
+          </span>
+          
+        </div>
+        <ul class="repo-stats" aria-label="Estadísticas de GitHub">
+          <li><strong data-stat="stars">2</strong> estrellas</li>
+          <li><strong data-stat="forks">0</strong> forks</li>
+          <li><strong data-stat="issues">0</strong> issues abiertos</li>
+          <li><strong data-stat="downloads">3</strong> descargas</li>
+          <li class="repo-license">MIT</li>
+        </ul>
+        <div class="repo-links">
+          <a class="repo-support" href="https://github.com/SingerRuv/DDLC-Template" target="_blank" rel="noopener" data-stat-support>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-star"></use></svg>
+            Sé de los primeros en apoyar el proyecto
+          </a>
+          <a href="https://github.com/SingerRuv/DDLC-Template/releases/tag/2.1.2" target="_blank" rel="noopener" data-stat-link="release">Notas de la versión</a>
+          <a class="repo-download" href="https://github.com/SingerRuv/DDLC-Template/releases/download/2.1.2/RyuModTemplate-2.1.2.zip" target="_blank" rel="noopener" data-stat-link="download">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-download"></use></svg>
+            Descargar ZIP
+            <span data-stat="size">269 KB</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proyecto">
+      <div class="container split">
+        <div class="section-copy" data-reveal>
+          <p class="kicker">01 — El proyecto</p>
+          <h2>La base ya está hecha.<br><span class="grad">Tu historia no.</span></h2>
+          <p>Una plantilla de DDLC organizada, configurable y documentada. Empieza con el motor listo y dedica el tiempo a lo que importa: tu mod.</p>
+          <a class="text-link" href="https://github.com/SingerRuv/DDLC-Template#readme" target="_blank" rel="noopener">
+            Leer el README
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+          </a>
+        </div>
+
+        <div class="compare-card glass" data-reveal>
+          <div class="compare-col">
+            <h3><span class="dot dot-ok" aria-hidden="true"></span> Incluye</h3>
+            <ul class="tick-list">
+              <li>Interfaz y menús de DDLC</li>
+              <li>Sprites y transforms</li>
+              <li>Audio, efectos y transiciones</li>
+              <li>Ajustes del jugador y anti-cheat</li>
+              <li>Soporte táctil y Android</li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <h3><span class="dot dot-no" aria-hidden="true"></span> Lo que debes aportar</h3>
+            <ul class="cross-list">
+              <li>Recursos oficiales (.rpa)</li>
+              <li>Ren'Py 8.5.x</li>
+              <li>DDLC original</li>
+              <li>Tu historia en script.rpy</li>
+            </ul>
+          </div>
+          <p class="compare-note">Los recursos de DDLC no se distribuyen: se aportan desde tu propia copia del juego.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker">02 — Características</p>
+          <h2>Todo lo aburrido,<br><span class="grad">ya resuelto.</span></h2>
+          <p>Seis sistemas listos para usar. Cero configuración inicial.</p>
+        </div>
+
+        <div class="feature-grid">
+          
+          <article class="feature-card" data-reveal data-tilt>
+            <div class="feature-top">
+              <svg class="feature-glyph" aria-hidden="true"><use href="#icon-sprites"></use></svg>
+              <span class="feature-num">01</span>
+            </div>
+            <h3>Sprites al instante</h3>
+            <p>Casi 100 poses por doki con notación corta. Menos código, más escena.</p>
+            <code>show sayori 2b at t41</code>
+          </article>
+          
+          <article class="feature-card" data-reveal data-tilt>
+            <div class="feature-top">
+              <svg class="feature-glyph" aria-hidden="true"><use href="#icon-move"></use></svg>
+              <span class="feature-num">02</span>
+            </div>
+            <h3>Posiciones y entradas</h3>
+            <p>Transforms listos: t11–t44, focus, entradas laterales y salidas.</p>
+            <code>show yuri 1a at t22</code>
+          </article>
+          
+          <article class="feature-card" data-reveal data-tilt>
+            <div class="feature-top">
+              <svg class="feature-glyph" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+              <span class="feature-num">03</span>
+            </div>
+            <h3>Transiciones con drama</h3>
+            <p>Dissolve, close_eyes, wipes y efectos glitch para romper la realidad.</p>
+            <code>scene bg club_day with dissolve</code>
+          </article>
+          
+          <article class="feature-card" data-reveal data-tilt>
+            <div class="feature-top">
+              <svg class="feature-glyph" aria-hidden="true"><use href="#icon-sliders"></use></svg>
+              <span class="feature-num">04</span>
+            </div>
+            <h3>Menús a tu gusto</h3>
+            <p>Logo, partículas, efecto al pasar el cursor y menú rápido configurables desde un archivo.</p>
+            <code>define gui.menu_particles = True</code>
+          </article>
+          
+          <article class="feature-card" data-reveal data-tilt>
+            <div class="feature-top">
+              <svg class="feature-glyph" aria-hidden="true"><use href="#icon-user"></use></svg>
+              <span class="feature-num">05</span>
+            </div>
+            <h3>Ajustes del jugador</h3>
+            <p>Menú rápido, animaciones y nombre: el jugador decide cómo jugar.</p>
+            <code>show screen template_settings</code>
+          </article>
+          
+          <article class="feature-card" data-reveal data-tilt>
+            <div class="feature-top">
+              <svg class="feature-glyph" aria-hidden="true"><use href="#icon-device"></use></svg>
+              <span class="feature-num">06</span>
+            </div>
+            <h3>Táctil y Android</h3>
+            <p>Gestos, botones grandes y extracción de recursos desde tu APK.</p>
+            <code>init python: android_assets()</code>
+          </article>
+          
+        </div>
+
+        <div class="feature-showcase" data-reveal>
+          <div class="feature-showcase-head">
+            <p class="kicker">Capturas reales</p>
+            <h3>Las herramientas, por dentro.</h3>
+          </div>
+          <div class="showcase-grid">
+            
+            <article class="showcase-card" data-reveal>
+              <a class="showcase-media" href="/DDLC-Template/static/img/demo/01-editor-dialogo.webp" target="_blank" rel="noopener">
+                <img src="/DDLC-Template/static/img/demo/01-editor-dialogo.webp" alt="Editor de diálogo de la plantilla" width="1188" height="667" loading="lazy" decoding="async">
+              </a>
+              <div class="showcase-body">
+                <h4>Editor de diálogo</h4>
+                <p>Escribe la línea, marca la frase y aplica énfasis, color o tamaño sin salir del juego.</p>
+              </div>
+            </article>
+            
+            <article class="showcase-card" data-reveal>
+              <a class="showcase-media" href="/DDLC-Template/static/img/demo/02-poselab.webp" target="_blank" rel="noopener">
+                <img src="/DDLC-Template/static/img/demo/02-poselab.webp" alt="PoseLab con sprites y poses" width="1188" height="667" loading="lazy" decoding="async">
+              </a>
+              <div class="showcase-body">
+                <h4>PoseLab: poses y sprites</h4>
+                <p>Arma poses con sprites, outfits y expresiones; copia el código listo para tu escena.</p>
+              </div>
+            </article>
+            
+            <article class="showcase-card" data-reveal>
+              <a class="showcase-media" href="/DDLC-Template/static/img/demo/03-shaders-lab.webp" target="_blank" rel="noopener">
+                <img src="/DDLC-Template/static/img/demo/03-shaders-lab.webp" alt="Shaders Lab aplicado a un fondo" width="1188" height="667" loading="lazy" decoding="async">
+              </a>
+              <div class="showcase-body">
+                <h4>Shaders Lab: fondos y efectos</h4>
+                <p>Previsualiza shaders, viñetas y efectos sobre cualquier fondo antes de usarlos.</p>
+              </div>
+            </article>
+            
+            <article class="showcase-card" data-reveal>
+              <a class="showcase-media" href="/DDLC-Template/static/img/demo/04-menu-principal.webp" target="_blank" rel="noopener">
+                <img src="/DDLC-Template/static/img/demo/04-menu-principal.webp" alt="Menú principal con selector de idioma" width="1188" height="667" loading="lazy" decoding="async">
+              </a>
+              <div class="showcase-body">
+                <h4>Menú principal y selector de idioma</h4>
+                <p>Selector de idioma, ajustes y carga de partida listos desde el primer arranque.</p>
+              </div>
+            </article>
+            
+            <article class="showcase-card" data-reveal>
+              <a class="showcase-media" href="/DDLC-Template/static/img/demo/05-plugins.webp" target="_blank" rel="noopener">
+                <img src="/DDLC-Template/static/img/demo/05-plugins.webp" alt="Hub de plugins de la plantilla" width="1188" height="667" loading="lazy" decoding="async">
+              </a>
+              <div class="showcase-body">
+                <h4>Hub de plugins</h4>
+                <p>Busca, activa y abre las herramientas incluidas desde un solo panel.</p>
+              </div>
+            </article>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section comparison-section" id="comparativa">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Comparativa</p>
+          <h2 id="comparison-title">Elige tu <span class="grad">punto de partida.</span></h2>
+          <p>Ryu Mod Template se basa en Bronya 2.0 y agrega herramientas propias. Esta es la diferencia.</p>
+        </div>
+
+        <p class="comparison-hint">Desliza para ver la comparativa.</p>
+
+        <div class="comparison-wrap" role="region" aria-label="Tabla comparativa" tabindex="0" data-reveal>
+          <table class="comparison-table" aria-labelledby="comparison-title">
+            <thead>
+              <tr>
+                <th scope="col">Característica</th>
+                <th scope="col" class="is-highlight">Ryu Mod Template</th>
+                <th scope="col">Bronya 2.0</th>
+                <th scope="col">Desde cero</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Base para empezar</th>
+                <td class="is-highlight cell-yes">Plantilla completa</td>
+                <td class="cell-yes">Plantilla completa</td>
+                <td class="cell-no">Desde cero</td>
+              </tr>
+              <tr>
+                <th scope="row">Interfaz y menús de DDLC</th>
+                <td class="is-highlight cell-yes">Sí</td>
+                <td class="cell-yes">Sí</td>
+                <td class="cell-no">No</td>
+              </tr>
+              <tr>
+                <th scope="row">Sprites y transforms</th>
+                <td class="is-highlight cell-yes">Sí</td>
+                <td class="cell-yes">Sí</td>
+                <td class="cell-manual">Manual</td>
+              </tr>
+              <tr>
+                <th scope="row">Migración entre versiones</th>
+                <td class="is-highlight cell-yes">Sí</td>
+                <td class="cell-partial">No documentado</td>
+                <td class="cell-no">No</td>
+              </tr>
+              <tr>
+                <th scope="row">PoseLab y hub de Plugins</th>
+                <td class="is-highlight cell-yes">Sí</td>
+                <td class="cell-no">No</td>
+                <td class="cell-no">No</td>
+              </tr>
+              <tr>
+                <th scope="row">Documentación en español</th>
+                <td class="is-highlight cell-yes">Sí</td>
+                <td class="cell-no">No</td>
+                <td class="cell-no">No</td>
+              </tr>
+              <tr>
+                <th scope="row">Táctil y accesibilidad</th>
+                <td class="is-highlight cell-yes">Sí</td>
+                <td class="cell-partial">Parcial</td>
+                <td class="cell-no">No</td>
+              </tr>
+              <tr>
+                <th scope="row">Android</th>
+                <td class="is-highlight cell-yes">Sí</td>
+                <td class="cell-yes">Sí</td>
+                <td class="cell-manual">Manual</td>
+              </tr>
+              <tr>
+                <th scope="row">Ren'Py 8.5.x</th>
+                <td class="is-highlight cell-yes">Sí</td>
+                <td class="cell-yes">Sí (8.0–8.5.4+)</td>
+                <td class="cell-manual">Depende</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="comparison-foot" data-reveal>
+          <p>Ryu Mod Template se basa en DDLC Mod Template 2.0 de bronya_rand. La comparación usa la documentación pública de ambos proyectos; no implica que Bronya 2.0 carezca de funciones no documentadas.</p>
+          <a class="text-link" href="https://github.com/Bronya-Rand/DDLCModTemplate2.0" target="_blank" rel="noopener">
+            Ver Bronya 2.0
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-external"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps" id="empezar">
+      <div class="container">
+        <div class="section-head center" data-reveal>
+          <p class="kicker">03 — Empezar</p>
+          <h2>De cero a tu primera escena<br><span class="grad">en tres pasos.</span></h2>
+        </div>
+
+        <ol class="step-grid">
+          
+          <li class="step-card" data-reveal>
+            <span class="step-n" aria-hidden="true">01</span>
+            <h3>Instala Ren&#x27;Py</h3>
+            <p>Descarga Ren&#x27;Py 8.5.x y abre Ren&#x27;Py Launcher.</p>
+          </li>
+          
+          <li class="step-card" data-reveal>
+            <span class="step-n" aria-hidden="true">02</span>
+            <h3>Copia la plantilla</h3>
+            <p>Cópiala en tu carpeta de proyectos y agrega los .rpa de DDLC.</p>
+          </li>
+          
+          <li class="step-card" data-reveal>
+            <span class="step-n" aria-hidden="true">03</span>
+            <h3>Escribe tu historia</h3>
+            <p>Abre script.rpy y haz que todo pase. El resto ya está.</p>
+          </li>
+          
+        </ol>
+
+        <div class="note glass" data-reveal>
+          <span class="note-icon" aria-hidden="true">!</span>
+          <p><strong>Atención:</strong> no pongas el proyecto en Google Drive ni OneDrive. Ren'Py lo necesita en tu disco local.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2>Antes de abrir el club.</h2>
+          <p>Requisitos, publicación, actualizaciones y soporte.</p>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          
+          <details class="faq-item">
+            <summary>¿Necesito tener DDLC original?</summary>
+            <div class="faq-answer">
+              <p>Sí. Copia audio.rpa, fonts.rpa e images.rpa desde tu copia de DDLC a game/. La plantilla no incluye recursos oficiales por las IP Guidelines.</p>
+              
+              <p><a href="https://github.com/SingerRuv/DDLC-Template#readme" target="_blank" rel="noopener">Leer el README</a></p>
+              
+            </div>
+          </details>
+          
+          <details class="faq-item">
+            <summary>¿Funciona en Android? ¿Y en iOS?</summary>
+            <div class="faq-answer">
+              <p>Sí en Android. En el primer arranque, el juego extrae los recursos de DDLC desde tu APK/XAPK. iOS no está soportado.</p>
+              
+            </div>
+          </details>
+          
+          <details class="faq-item">
+            <summary>¿Funciona con DDLC Plus o Monika After Story?</summary>
+            <div class="faq-answer">
+              <p>No está diseñada para DDLC Plus: necesita DDLC de PC y Ren&#x27;Py. Tampoco es una plantilla para Monika After Story.</p>
+              
+            </div>
+          </details>
+          
+          <details class="faq-item">
+            <summary>¿Puedo publicar o vender mi mod?</summary>
+            <div class="faq-answer">
+              <p>Puedes publicar tu mod gratis. No se permite venderlo ni monetizarlo; sigue las IP Guidelines y acredita a bronya_rand. Los enlaces de donación deben quedar fuera del juego.</p>
+              
+              <p><a href="https://teamsalvato.com/ip-guidelines" target="_blank" rel="noopener">Leer las IP Guidelines</a></p>
+              
+            </div>
+          </details>
+          
+          <details class="faq-item">
+            <summary>¿Cómo actualizo la plantilla?</summary>
+            <div class="faq-answer">
+              <p>Desde la versión 1.2.0, el juego avisa cuando hay una actualización y conserva tus assets, historia, definitions y gui. La migración automática solo funciona en proyectos derivados de una release.</p>
+              
+              <p><a href="https://github.com/SingerRuv/DDLC-Template/blob/main/game/migracion/README.md" target="_blank" rel="noopener">Leer la guía de migración</a></p>
+              
+            </div>
+          </details>
+          
+          <details class="faq-item">
+            <summary>¿Puedo migrar desde otra plantilla?</summary>
+            <div class="faq-answer">
+              <p>La migración automática solo cubre versiones de Ryu Mod Template. Si vienes de otra plantilla, copia tu historia, assets y definitions a mano.</p>
+              
+            </div>
+          </details>
+          
+          <details class="faq-item">
+            <summary>¿Qué versión de Ren&#x27;Py necesito?</summary>
+            <div class="faq-answer">
+              <p>Ren&#x27;Py 8.5.x es la versión probada. Otras versiones pueden funcionar, pero no están garantizadas.</p>
+              
+            </div>
+          </details>
+          
+          <details class="faq-item">
+            <summary>¿Dónde reporto errores o propongo mejoras?</summary>
+            <div class="faq-answer">
+              <p>Abre un issue en GitHub con la versión de la plantilla, tu versión de Ren&#x27;Py y los pasos para reproducir el problema.</p>
+              
+              <p><a href="https://github.com/SingerRuv/DDLC-Template/issues" target="_blank" rel="noopener">Ir a GitHub Issues</a></p>
+              
+            </div>
+          </details>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="section community-section" id="comunidad">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Comunidad</p>
+          <h2>El club también está <span class="grad">fuera del juego.</span></h2>
+          <p>Soporte, ejemplos y próximos pasos.</p>
+        </div>
+
+        <div class="community-grid">
+          <article class="community-card" data-reveal>
+            <h3>Soporte</h3>
+            <p>Únete al Discord para recibir ayuda o abre un issue en GitHub.</p>
+            <div class="community-actions">
+              <a class="text-link" href="https://discord.gg/VHJe5jbMgz" target="_blank" rel="noopener">
+                Unirse al Discord
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-external"></use></svg>
+              </a>
+              <a class="text-link" href="https://github.com/SingerRuv/DDLC-Template/issues" target="_blank" rel="noopener">
+                Abrir un issue
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-external"></use></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="community-card" data-reveal>
+            <div class="community-top">
+              <span class="community-badge">Próximamente</span>
+            </div>
+            <h3>Roadmap abierto</h3>
+            <p>Las próximas mejoras se anuncian en GitHub. Puedes proponer una.</p>
+            <a class="text-link community-link" href="https://github.com/SingerRuv/DDLC-Template/issues/new" target="_blank" rel="noopener">
+              Proponer una mejora
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#icon-external"></use></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section" id="descargar">
+      <div class="container">
+        <div class="cta-card" data-reveal>
+          <p class="kicker">04 — Empieza hoy</p>
+          <h2>¿Y si el club<br><span class="grad">abre de nuevo?</span></h2>
+          <p>Clona el repositorio, escribe tu primera escena y haz que pase.</p>
+          <div class="hero-actions center">
+            <a class="btn btn-primary" href="https://github.com/SingerRuv/DDLC-Template/releases/download/2.1.2/RyuModTemplate-2.1.2.zip" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+              Descargar plantilla
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/SingerRuv/DDLC-Template/tree/main/docs" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+              Documentación
+            </a>
+          </div>
+          <ul class="cta-meta">
+            <li>Licencia MIT</li>
+            <li>Gratis</li>
+            <li>Hecho por aficionados</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/DDLC-Template/#inicio" aria-label="Ryu Mod Template">
+          <img class="brand-logo" src="/DDLC-Template/static/img/ryu-logo.png" alt="" width="42" height="42" decoding="async">
+          <span class="brand-text">Ryu Mod Template<small>PLANTILLA DE MODS DDLC</small></span>
+        </a>
+        <p>Plantilla de mods para Doki Doki Literature Club.</p>
+      </div>
+      <nav class="footer-col" aria-label="Enlaces del proyecto">
+        <h3>Enlaces</h3>
+        <a href="https://github.com/SingerRuv/DDLC-Template" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://discord.gg/VHJe5jbMgz" target="_blank" rel="noopener">Discord</a>
+        <a href="https://github.com/SingerRuv/DDLC-Template/tree/main/docs" target="_blank" rel="noopener">Documentación</a>
+        <a href="https://ddlc.moe/" target="_blank" rel="noopener">Doki Doki Literature Club</a>
+      </nav>
+      <div class="footer-col">
+        <h3>Créditos</h3>
+        <p>Basado en el DDLC Mod Template 2.0 de bronya_rand. DDLC es propiedad de Team Salvato.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>Proyecto de aficionados no oficial. No afiliado a Team Salvato.</p>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  
+  <script id="scenarios-data" type="application/json">[{"label": "Escena", "lines": [{"cls": "kw", "cmd": "label", "arg": "start:"}, {"cls": "", "cmd": "scene", "arg": "bg club_day with fade"}, {"cls": "", "cmd": "show", "arg": "sayori 2b at t41"}, {"cls": "str", "cmd": "s", "arg": "\"\u00a1Bienvenido al club!\""}]}, {"label": "Transici\u00f3n", "lines": [{"cls": "", "cmd": "scene", "arg": "bg club_day"}, {"cls": "", "cmd": "show", "arg": "yuri 1a at t22"}, {"cls": "kw", "cmd": "with", "arg": "close_eyes"}, {"cls": "str", "cmd": "y", "arg": "\"\u00bfLe\u00edste el libro?\""}]}, {"label": "Efecto", "lines": [{"cls": "", "cmd": "show", "arg": "monika 1a at t33"}, {"cls": "kw", "cmd": "with", "arg": "invert"}, {"cls": "", "cmd": "play music", "arg": "\"t9\" fadeout 1.0"}, {"cls": "str", "cmd": "m", "arg": "\"Solo estamos t\u00fa y yo.\""}]}]</script>
+  <script id="i18n-map" type="application/json">{"\"Solo estamos t\u00fa y yo.\"": "\"It's just you and me.\"", "\"\u00a1Bienvenido al club!\"": "\"Welcome to the club!\"", "\"\u00bfLe\u00edste el libro?\"": "\"Did you read the book?\"", "01 \u2014 El proyecto": "01 \u2014 The project", "02 \u2014 Caracter\u00edsticas": "02 \u2014 Features", "03 \u2014 Empezar": "03 \u2014 Get started", "04 \u2014 Empieza hoy": "04 \u2014 Start today", "Abre script.rpy y haz que todo pase. El resto ya est\u00e1.": "Open script.rpy and make everything happen. The rest is ready.", "Abre un issue en GitHub con la versi\u00f3n de la plantilla, tu versi\u00f3n de Ren'Py y los pasos para reproducir el problema.": "Open an issue on GitHub with the template version, your Ren'Py version and steps to reproduce the problem.", "Abrir men\u00fa": "Open menu", "Abrir un issue": "Open an issue", "Actualizado hace %(time)s": "Updated %(time)s ago", "Ajustes del jugador": "Player settings", "Ajustes del jugador y anti-cheat": "Player settings and anti-cheat", "Antes de abrir el club.": "Before you open the club.", "Arma poses con sprites, outfits y expresiones; copia el c\u00f3digo listo para tu escena.": "Build poses with sprites, outfits and expressions; copy the code ready for your scene.", "Atenci\u00f3n:": "Attention:", "Audio, efectos y transiciones": "Audio, effects and transitions", "Basado en el DDLC Mod Template 2.0 de bronya_rand. DDLC es propiedad de Team Salvato.": "Based on bronya_rand's DDLC Mod Template 2.0. DDLC is property of Team Salvato.", "Base para empezar": "Starting point", "Busca, activa y abre las herramientas incluidas desde un solo panel.": "Search, enable and open the included tools from a single panel.", "Capturas reales": "Real screenshots", "Caracter\u00edstica": "Feature", "Caracter\u00edsticas": "Features", "Casi 100 poses por doki con notaci\u00f3n corta. Menos c\u00f3digo, m\u00e1s escena.": "Almost 100 poses per doki with short notation. Less code, more scene.", "Cerrar men\u00fa": "Close menu", "Clona el repositorio, escribe tu primera escena y haz que pase.": "Clone the repository, write your first scene and make it happen.", "Comparativa": "Comparison", "Comunidad": "Community", "Copia la plantilla": "Copy the template", "Cr\u00e9ditos": "Credits", "C\u00f3digo de ejemplo de Ren\u2019Py": "Ren'Py example code", "C\u00f3piala en tu carpeta de proyectos y agrega los .rpa de DDLC.": "Copy it into your projects folder and add DDLC's .rpa files.", "DDLC original": "Original DDLC", "De cero a tu primera escena": "From zero to your first scene", "Depende": "Depends", "Descarga Ren'Py 8.5.x y abre Ren'Py Launcher.": "Download Ren'Py 8.5.x and open Ren'Py Launcher.", "Descargar ZIP": "Download ZIP", "Descargar plantilla": "Download template", "Desde cero": "From scratch", "Desde la versi\u00f3n 1.2.0, el juego avisa cuando hay una actualizaci\u00f3n y conserva tus assets, historia, definitions y gui. La migraci\u00f3n autom\u00e1tica solo funciona en proyectos derivados de una release.": "Since version 1.2.0, the game notifies you when an update is available and preserves your assets, story, definitions and gui. Automatic migration only works in projects derived from a release.", "Desliza para ver la comparativa.": "Swipe to see the comparison.", "Dissolve, close_eyes, wipes y efectos glitch para romper la realidad.": "Dissolve, close_eyes, wipes and glitch effects to break reality.", "Documentaci\u00f3n": "Documentation", "Documentaci\u00f3n en espa\u00f1ol": "Spanish documentation", "EFECTOS": "EFFECTS", "Editor de di\u00e1logo": "Dialogue editor", "Editor de di\u00e1logo de la plantilla": "Template dialogue editor", "Efecto": "Effect", "El club tambi\u00e9n est\u00e1": "The club is also", "Elige tu": "Choose your", "Empezar": "Get started", "Enlaces": "Links", "Enlaces del proyecto": "Project links", "Escena": "Scene", "Escribe la l\u00ednea, marca la frase y aplica \u00e9nfasis, color o tama\u00f1o sin salir del juego.": "Write the line, mark the phrase and apply emphasis, color or size without leaving the game.", "Escribe tu historia": "Write your story", "Estado del proyecto": "Project status", "Estad\u00edsticas de GitHub": "GitHub statistics", "Explorar caracter\u00edsticas": "Explore features", "Gestos, botones grandes y extracci\u00f3n de recursos desde tu APK.": "Gestures, large buttons and asset extraction from your APK.", "Gratis": "Free", "Hecho por aficionados": "Made by fans", "Hub de plugins": "Plugin hub", "Hub de plugins de la plantilla": "Template plugin hub", "Idioma": "Language", "Idioma actualizado": "Language updated", "Incluye": "Includes", "Instala Ren'Py": "Install Ren'Py", "Interfaz y men\u00fas de DDLC": "DDLC interface and menus", "Ir a GitHub Issues": "Go to GitHub Issues", "Ir a la siguiente secci\u00f3n": "Go to the next section", "La base ya est\u00e1 hecha.": "The base is ready.", "La interfaz, los sprites y los sistemas de DDLC ya est\u00e1n resueltos. Solo te queda escribir la historia.": "DDLC's interface, sprites and systems are already handled. You only need to write the story.", "La migraci\u00f3n autom\u00e1tica solo cubre versiones de Ryu Mod Template. Si vienes de otra plantilla, copia tu historia, assets y definitions a mano.": "Automatic migration only covers Ryu Mod Template versions. If you come from another template, copy your story, assets and definitions manually.", "Las herramientas, por dentro.": "The tools, up close.", "Las pr\u00f3ximas mejoras se anuncian en GitHub. Puedes proponer una.": "Upcoming improvements are announced on GitHub. You can suggest one.", "Leer el README": "Read the README", "Leer la gu\u00eda de migraci\u00f3n": "Read the migration guide", "Leer las IP Guidelines": "Read the IP Guidelines", "Licencia MIT": "MIT License", "Lo que debes aportar": "What you provide", "Logo, part\u00edculas, efecto al pasar el cursor y men\u00fa r\u00e1pido configurables desde un archivo.": "Logo, particles, hover effect and quick menu configurable from one file.", "Los recursos de DDLC no se distribuyen: se aportan desde tu propia copia del juego.": "DDLC assets are not distributed: you provide them from your own copy of the game.", "MEN\u00daS": "MENUS", "MIGRACI\u00d3N": "MIGRATION", "Men\u00fa principal con selector de idioma": "Main menu with language selector", "Men\u00fa principal y selector de idioma": "Main menu and language selector", "Men\u00fa r\u00e1pido, animaciones y nombre: el jugador decide c\u00f3mo jugar.": "Quick menu, animations and name: the player decides how to play.", "Men\u00fas a tu gusto": "Menus your way", "Migraci\u00f3n entre versiones": "Migration between versions", "Navegaci\u00f3n principal": "Main navigation", "No documentado": "Not documented", "No est\u00e1 dise\u00f1ada para DDLC Plus: necesita DDLC de PC y Ren'Py. Tampoco es una plantilla para Monika After Story.": "It is not designed for DDLC Plus: it requires PC DDLC and Ren'Py. It is not a template for Monika After Story either.", "Notas de la versi\u00f3n": "Release notes", "PLANTILLA DE MODS DDLC": "DDLC MOD TEMPLATE", "Parcial": "Partial", "Plantilla completa": "Complete template", "Plantilla de mods para Doki Doki Literature Club con interfaz, sprites, transiciones y men\u00fas listos para usar.": "DDLC mod template for Doki Doki Literature Club with interface, sprites, transitions and menus ready to use.", "Plantilla de mods para Doki Doki Literature Club.": "DDLC mod template for Doki Doki Literature Club.", "Plantilla de mods para Doki Doki Literature Club. Interfaz, sprites, transiciones y men\u00fas listos para que solo escribas tu historia.": "DDLC mod template for Doki Doki Literature Club. Interface, sprites, transitions and menus ready for you to write your story.", "Plantilla para Doki Doki Literature Club": "Template for Doki Doki Literature Club", "PoseLab con sprites y poses": "PoseLab with sprites and poses", "PoseLab y hub de Plugins": "PoseLab and plugin hub", "PoseLab: poses y sprites": "PoseLab: poses and sprites", "Posiciones y entradas": "Positions and entrances", "Preguntas frecuentes": "FAQ", "Previsualiza shaders, vi\u00f1etas y efectos sobre cualquier fondo antes de usarlos.": "Preview shaders, vignettes and effects over any background before using them.", "Proponer una mejora": "Suggest an improvement", "Proyecto": "Project", "Proyecto de aficionados no oficial. No afiliado a Team Salvato.": "Unofficial fan project. Not affiliated with Team Salvato.", "Prueba una escena": "Try a scene", "Pr\u00f3ximamente": "Coming soon", "Puedes publicar tu mod gratis. No se permite venderlo ni monetizarlo; sigue las IP Guidelines y acredita a bronya_rand. Los enlaces de donaci\u00f3n deben quedar fuera del juego.": "You can publish your mod for free. You may not sell or monetize it; follow the IP Guidelines and credit bronya_rand. Donation links must stay outside the game.", "Recursos oficiales (.rpa)": "Official assets (.rpa)", "Ren'Py 8.5.x es la versi\u00f3n probada. Otras versiones pueden funcionar, pero no est\u00e1n garantizadas.": "Ren'Py 8.5.x is the tested version. Other versions may work, but are not guaranteed.", "Requisitos, publicaci\u00f3n, actualizaciones y soporte.": "Requirements, publishing, updates and support.", "Roadmap abierto": "Open roadmap", "Ryu Mod Template se basa en Bronya 2.0 y agrega herramientas propias. Esta es la diferencia.": "Ryu Mod Template builds on Bronya 2.0 and adds its own tools. Here is the difference.", "Ryu Mod Template se basa en DDLC Mod Template 2.0 de bronya_rand. La comparaci\u00f3n usa la documentaci\u00f3n p\u00fablica de ambos proyectos; no implica que Bronya 2.0 carezca de funciones no documentadas.": "Ryu Mod Template builds on bronya_rand's DDLC Mod Template 2.0. This comparison uses the public documentation of both projects; it does not imply that Bronya 2.0 lacks undocumented features.", "Ryu Mod Template, plantilla de mods para Doki Doki Literature Club": "Ryu Mod Template, DDLC mod template", "Saltar al contenido": "Skip to content", "Seis sistemas listos para usar. Cero configuraci\u00f3n inicial.": "Six systems ready to use. Zero initial setup.", "Selector de idioma, ajustes y carga de partida listos desde el primer arranque.": "Language selector, settings and save loading ready from the first launch.", "Shaders Lab aplicado a un fondo": "Shaders Lab applied to a background", "Shaders Lab: fondos y efectos": "Shaders Lab: backgrounds and effects", "Soporte": "Support", "Soporte t\u00e1ctil y Android": "Touch and Android support", "Soporte, ejemplos y pr\u00f3ximos pasos.": "Support, examples and next steps.", "Sprites al instante": "Sprites in seconds", "Sprites y transforms": "Sprites and transforms", "S\u00e9 de los primeros en apoyar el proyecto": "Be one of the first to support the project", "S\u00ed": "Yes", "S\u00ed (8.0\u20138.5.4+)": "Yes (8.0\u20138.5.4+)", "S\u00ed en Android. En el primer arranque, el juego extrae los recursos de DDLC desde tu APK/XAPK. iOS no est\u00e1 soportado.": "Yes on Android. On first launch, the game extracts DDLC assets from your APK/XAPK. iOS is not supported.", "S\u00ed. Copia audio.rpa, fonts.rpa e images.rpa desde tu copia de DDLC a game/. La plantilla no incluye recursos oficiales por las IP Guidelines.": "Yes. Copy audio.rpa, fonts.rpa and images.rpa from your DDLC copy to game/. The template does not include official assets under the IP Guidelines.", "TRANSICIONES": "TRANSITIONS", "Tabla comparativa": "Comparison table", "Todo lo aburrido,": "All the boring parts,", "Transforms listos: t11\u2013t44, focus, entradas laterales y salidas.": "Ready-made transforms: t11\u2013t44, focus, side entrances and exits.", "Transiciones con drama": "Transitions with drama", "Transici\u00f3n": "Transition", "Tu historia en script.rpy": "Your story in script.rpy", "Tu historia no.": "Your story isn't.", "Tu mod": "Your mod", "T\u00e1ctil y Android": "Touch and Android", "T\u00e1ctil y accesibilidad": "Touch and accessibility", "Una plantilla de DDLC organizada, configurable y documentada. Empieza con el motor listo y dedica el tiempo a lo que importa: tu mod.": "An organized, configurable and documented DDLC template. Start with the engine ready and spend your time on what matters: your mod.", "Unirse al Discord": "Join the Discord", "Ver Bronya 2.0": "View Bronya 2.0", "Ver en GitHub": "View on GitHub", "Volver arriba \u2191": "Back to top \u2191", "abre de nuevo?": "opens again?", "aqu\u00ed": "here", "descargas": "downloads", "empieza": "starts", "en tres pasos.": "in three steps.", "en vivo": "live", "estrellas": "stars", "fuera del juego.": "outside the game.", "issues abiertos": "open issues", "no pongas el proyecto en Google Drive ni OneDrive. Ren'Py lo necesita en tu disco local.": "do not put the project in Google Drive or OneDrive. Ren'Py needs it on your local drive.", "punto de partida.": "starting point.", "selecciona para probar": "select to try", "ya resuelto.": "already solved.", "\u00bfC\u00f3mo actualizo la plantilla?": "How do I update the template?", "\u00bfD\u00f3nde reporto errores o propongo mejoras?": "Where do I report bugs or suggest improvements?", "\u00bfFunciona con DDLC Plus o Monika After Story?": "Does it work with DDLC Plus or Monika After Story?", "\u00bfFunciona en Android? \u00bfY en iOS?": "Does it work on Android? What about iOS?", "\u00bfNecesito tener DDLC original?": "Do I need the original DDLC?", "\u00bfPuedo migrar desde otra plantilla?": "Can I migrate from another template?", "\u00bfPuedo publicar o vender mi mod?": "Can I publish or sell my mod?", "\u00bfQu\u00e9 versi\u00f3n de Ren'Py necesito?": "Which Ren'Py version do I need?", "\u00bfY si el club": "What if the club", "\u00danete al Discord para recibir ayuda o abre un issue en GitHub.": "Join the Discord for help or open an issue on GitHub.", "Actualizado hace 0\u00a0minutos": "Updated 0\u00a0minutes ago", "15 Dic 2026": "15 Dec 2026"}</script>
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ryu Mod Template",
+    "alternateName": "Ryu Mod Template for DDLC",
+    "description": "Plantilla de mods para Doki Doki Literature Club con interfaz, sprites, transiciones y menús listos para usar.",
+    "url": "https://SingerRuv.github.io/DDLC\u002DTemplate/",
+    "inLanguage": "es",
+    "softwareVersion": "2.1.2",
+    "dateModified": "2026-12-15T14:01:07+00:00",
+    "downloadUrl": "https://github.com/SingerRuv/DDLC\u002DTemplate/releases/download/2.1.2/RyuModTemplate\u002D2.1.2.zip",
+    "releaseNotes": "https://github.com/SingerRuv/DDLC\u002DTemplate/releases/tag/2.1.2",
+    "sameAs": [
+      "https://github.com/SingerRuv/DDLC-Template",
+      "https://discord.gg/VHJe5jbMgz"
+    ],
+    "codeRepository": "https://github.com/SingerRuv/DDLC-Template",
+    "license": "https://opensource.org/licenses/MIT",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Windows, macOS, Linux, Android",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Ryu Mod Template Studio"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Necesito tener DDLC original?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Copia audio.rpa, fonts.rpa e images.rpa desde tu copia de DDLC a game/. La plantilla no incluye recursos oficiales por las IP Guidelines."}}, {"@type": "Question", "name": "¿Funciona en Android? ¿Y en iOS?", "acceptedAnswer": {"@type": "Answer", "text": "Sí en Android. En el primer arranque, el juego extrae los recursos de DDLC desde tu APK/XAPK. iOS no está soportado."}}, {"@type": "Question", "name": "¿Funciona con DDLC Plus o Monika After Story?", "acceptedAnswer": {"@type": "Answer", "text": "No está diseñada para DDLC Plus: necesita DDLC de PC y Ren'Py. Tampoco es una plantilla para Monika After Story."}}, {"@type": "Question", "name": "¿Puedo publicar o vender mi mod?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes publicar tu mod gratis. No se permite venderlo ni monetizarlo; sigue las IP Guidelines y acredita a bronya_rand. Los enlaces de donación deben quedar fuera del juego."}}, {"@type": "Question", "name": "¿Cómo actualizo la plantilla?", "acceptedAnswer": {"@type": "Answer", "text": "Desde la versión 1.2.0, el juego avisa cuando hay una actualización y conserva tus assets, historia, definitions y gui. La migración automática solo funciona en proyectos derivados de una release."}}, {"@type": "Question", "name": "¿Puedo migrar desde otra plantilla?", "acceptedAnswer": {"@type": "Answer", "text": "La migración automática solo cubre versiones de Ryu Mod Template. Si vienes de otra plantilla, copia tu historia, assets y definitions a mano."}}, {"@type": "Question", "name": "¿Qué versión de Ren'Py necesito?", "acceptedAnswer": {"@type": "Answer", "text": "Ren'Py 8.5.x es la versión probada. Otras versiones pueden funcionar, pero no están garantizadas."}}, {"@type": "Question", "name": "¿Dónde reporto errores o propongo mejoras?", "acceptedAnswer": {"@type": "Answer", "text": "Abre un issue en GitHub con la versión de la plantilla, tu versión de Ren'Py y los pasos para reproducir el problema."}}]}
+  </script>
+  <script src="/DDLC-Template/static/js/github-stats.js?v=1" defer></script>
+
+  <script src="/DDLC-Template/static/js/main.js?v=8" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Capturas reales de la vista previa
+
+Coloca aquí imágenes en formato webp, jpg, jpeg, png o avif.
+El nombre del archivo se usa como epígrafe; por ejemplo:
+
+    dialogo.webp        -> "Dialogo"
+    menu-principal.webp -> "Menu principal"
+
+La galería se genera automáticamente: no hace falta editar código.
+Las imágenes se recortan a 16:9 en la galería, así que conviene que la
+captura principal esté centrada.
