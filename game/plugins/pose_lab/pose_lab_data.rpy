@@ -281,14 +281,34 @@ init python:
         return _pl_re.sub(r"^\d+", "", arm).rstrip("lr")
 
     def pl_es_cuerpo(tag, nombre):
-        """True si `nombre` es una pose de cuerpo completo de la doki."""
+        """True si `nombre` es una pose de cuerpo completo.
+
+        Vanilla (sayori/natsuki/yuri/monika): convencion hardcoded (yuri 4*,
+        resto 5*). Custom 3-capas: body = nombres con prefijo 5 (provienen
+        de archivos 3x.png). Outfit pack: body = las poses que vienen
+        despues de las combinaciones de mitades izq x der."""
         if not nombre:
             return False
         if tag == "yuri":
             return nombre.startswith("4")
         if tag == "natsuki" and nombre in ("5", "51"):
             return False
-        return nombre.startswith("5")
+        if tag in ("sayori", "monika"):
+            return nombre.startswith("5")
+        # Custom 3-capas: body = nombres con prefijo 5.
+        if tag in _pl_carpetas():
+            return nombre.startswith("5")
+        # Outfit pack: body = poses despues de las combinaciones de mitades.
+        oc = _pl_carpetas_outfit().get(tag)
+        if oc:
+            carpeta, _doki = oc
+            imgs = _pl_imgs_en(carpeta)
+            n_combos = (len([n for n in imgs if _PL_IZQ2_RE.fullmatch(n)])
+                        * len([n for n in imgs if _PL_DER_RE.fullmatch(n)]))
+            m = _pl_re.match(r"^\d+", nombre)
+            if m:
+                return int(m.group(0)) > n_combos
+        return False
 
     @_pl_cacheado
     def _pl_indice(tag):
@@ -374,8 +394,6 @@ init python:
         res = {}
         for carpeta, nombres in por_carpeta.items():
             base = carpeta.split("/")[-1]
-            if " " not in base:
-                continue
             bajo = base.lower()
             doki = next((d for d in _PL_DOKIS if d in bajo), None)
             if not doki:
@@ -940,23 +958,24 @@ init python:
     _PL_AVISADO = False         # el toast de detección, una vez por sesión
 
     def pl_custom_sin_defs():
-        """Tags custom (carpeta o 2 capas) sin definiciones ni resueltos."""
-        res = []
-        for t in _pl_carpetas():
-            if t in _PL_DEFINIDOS or pl_tiene_defs(t):
-                continue
-            if _pl_indice_archivos(t):
-                res.append(t)
-        for t in _pl_carpetas_body_expr():
-            if t in _PL_DEFINIDOS or pl_tiene_defs(t):
-                continue
-            if _pl_indice_body_expr(t):
-                res.append(t)
-        for t in _pl_carpetas_outfit():
-            if t in _PL_DEFINIDOS or pl_tiene_defs(t):
-                continue
-            if _pl_indice_outfit(t) or pl_cuerpos(t):
-                res.append(t)
+        """Tags custom sin definiciones completas (ausentes o rotas)."""
+        res = set()
+        for fuente in (_pl_carpetas(), _pl_carpetas_body_expr(),
+                       _pl_carpetas_outfit()):
+            for t in fuente:
+                if t in _PL_DEFINIDOS:
+                    continue
+                if not pl_tiene_defs(t):
+                    res.add(t)
+                    continue
+                # Tiene defs: si falta alguna PNG referenciada, está rota.
+                rotas = False
+                for rutas_n in _pl_sprites_rutas().get(t, {}).values():
+                    if rutas_n and not any(_pl_existe(r) for r in rutas_n):
+                        rotas = True
+                        break
+                if rotas:
+                    res.add(t)
         return sorted(res)
 
     def pl_definiciones_texto(tag):
@@ -1204,6 +1223,9 @@ init python:
 
         def aplicar(texto):
             for tag, lineas in textos.items():
+                # Si el modder fijo el bloque como manual, no lo tocamos.
+                if ("# === PoseLab: %s (manual) ===" % tag) in texto:
+                    continue
                 ini = "# === PoseLab: %s (auto) ===" % tag
                 fin = "# === fin PoseLab: %s ===" % tag
                 bloque = "\n".join([ini] + lineas + [fin]) + "\n"
