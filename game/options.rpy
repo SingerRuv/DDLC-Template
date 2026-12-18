@@ -9,7 +9,7 @@ define config.name = "Ryu Mod Template"
 define gui.show_name = True
 
 # Esto controla el numero de version de tu juego.
-define config.version = "2.1.2"
+define config.version = "2.2.0"
 
 # Pin de compatibilidad: mantiene el comportamiento de 8.5.x aunque el juego
 # corra en 8.6.x o mas nuevas (say_layer='screens', audio scan en init 0,

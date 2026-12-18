@@ -6,6 +6,23 @@ y el versionado [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-17
+
+### Agregado
+- **Compatibilidad con Ren'Py 8.6.x y superiores:** `config.script_version =
+  (8, 5)` mantiene el comportamiento de 8.5.x en versiones nuevas.
+- **PoseLab:** reconoce cuerpos enteros en outfit packs, detecta carpetas de
+  outfit sin espacio en el nombre (`CasualMonika`), respeta los bloques
+  marcados como `(manual)` y ofrece regenerar definiciones rotas.
+- **Ajustes Discord RPC:** el estado usa color (rojo/gris/verde) y los botones
+  usan `name_text`.
+
+### Cambiado
+- **Build:** el paquete excluye las claves privadas de update de 8.6.3
+  (`update_mldsa.pem`, `update.pem`).
+- **Docs:** requisito pasa a "Ren'Py 8.5.x o superior (probado en 8.5.3 y
+  8.6.3)".
+
 ## [2.1.2] - 2026-12-11
 
 ### Agregado
