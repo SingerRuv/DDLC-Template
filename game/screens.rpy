@@ -626,14 +626,17 @@ screen ddlc_preferences():
 
             python:
                 connect_status = _("Disconnected")
+                connect_color = "#c0392b"
                 if not persistent.enable_discord:
                     connect_status = _("Disabled")
+                    connect_color = "#8a8a8a"
                 if RPC.rpc_connected:
                     connect_status = _("Connected")
+                    connect_color = "#2e8b57"
 
             null height 3
 
-            text connect_status xalign 0.5
+            text connect_status xalign 0.5 color connect_color
 
             python:
                 enable_text = _("Enable")
@@ -642,10 +645,10 @@ screen ddlc_preferences():
 
             textbutton enable_text action [ToggleField(persistent, "enable_discord"),
                 If(persistent.enable_discord, Function(RPC.disconnect), Function(RPC.connect))]:
-                text_style "navigation_button_text"
+                text_style "name_text"
             if persistent.enable_discord and not RPC.rpc_connected:
                 textbutton _("Reconnect") action Function(RPC.connect):
-                    text_style "navigation_button_text"
+                    text_style "name_text"
 
     use touch_preferences
 
