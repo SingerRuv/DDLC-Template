@@ -1,8 +1,8 @@
 {
   "titulo": "PoseLab",
-  "descripcion": "Arma poses leyendo las definiciones de sprites del proyecto.",
+  "descripcion": "Arma poses leyendo las definiciones de sprites del proyecto, con presets y auto z-order.",
   "autor": "Ryu MaGucci",
-  "version": "2.4",
+  "version": "2.5",
   "screen": "pose_lab",
   "capturas": []
 }

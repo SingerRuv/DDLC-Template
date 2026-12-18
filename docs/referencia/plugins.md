@@ -9,5 +9,5 @@ API de plugins: **1.0** (`tools_api_version` en `game/plugins/complements_data.r
 |---|---|---|---|
 | `_example` | Ejemplo | Ejemplos | Tu nombre v1.0 — Plugin de ejemplo. Copia esta carpeta, renombrala y edita este archivo para crear el tuyo. También muestra un módulo Python con los hooks setup/open/close. _(ejemplo)_ |
 | `dialogo_lab` | Diálogo | Herramientas | Ryu MaGucci v1.0 — Arma líneas de diálogo con énfasis: negrita, itálica, subrayado, tachado, color y tamaño sobre la frase que marques. Vista previa con el textbox del juego y salida lista para copiar. |
-| `pose_lab` | PoseLab | General | Ryu MaGucci v2.4 — Arma poses leyendo las definiciones de sprites del proyecto. |
+| `pose_lab` | PoseLab | General | Ryu MaGucci v2.5 — Arma poses leyendo las definiciones de sprites del proyecto, con presets y auto z-order. |
 | `shaders_lab` | Shaders | Herramientas | Ryu MaGucci v1.0 — Vista previa de shaders para fondos: scanlines, aberración, viñeta, glitch, CRT y glitch por franjas/cuadrados (ChromaGlitch). El énfasis del texto del diálogo vive en Diálogo. |

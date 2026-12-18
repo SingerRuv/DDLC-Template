@@ -582,29 +582,64 @@ init python:
         return {k: v["nombre"] for k, v in _pl_indice_archivos(tag).items()}
 
     # ======================================================================
-    # Consultas (cascada): personajes -> outfit -> pose -> cara.
+    # Metodos de carga: la sesion trabaja con UNA fuente de sprites.
     # ======================================================================
 
-    @_pl_cacheado
-    def pl_personajes():
-        """Tags con poses normales o cuerpo completo (definidos o custom)."""
-        tags = set()
-        for t in _pl_sprites():
-            if _pl_indice(t) or pl_cuerpos(t):
-                tags.add(t)
-        for t in _pl_carpetas():
-            if _pl_indice_archivos(t) or pl_cuerpos(t):
-                tags.add(t)
-        for t in _pl_carpetas_body_expr():
-            if _pl_indice_body_expr(t):
-                tags.add(t)
-        for t in _pl_carpetas_outfit():
-            if _pl_indice_outfit(t) or pl_cuerpos(t):
-                tags.add(t)
+    _PL_METODOS = [
+        ("Definiciones (Composite)", "definido"),
+        ("Carpeta 3-capas", "carpeta"),
+        ("Outfit pack", "outfit"),
+        ("Cuerpo + expresion", "body_expr"),
+    ]
+
+    def pl_metodo_tags(metodo):
+        """Tags disponibles segun el metodo de carga elegido."""
+        if metodo == "definido":
+            return [t for t in _pl_sprites() if _pl_indice(t) or pl_cuerpos(t)]
+        if metodo == "carpeta":
+            return [t for t in _pl_carpetas()
+                    if _pl_indice_archivos(t) or pl_cuerpos(t)]
+        if metodo == "outfit":
+            return [t for t in _pl_carpetas_outfit()
+                    if _pl_indice_outfit(t) or pl_cuerpos(t)]
+        if metodo == "body_expr":
+            return [t for t in _pl_carpetas_body_expr() if _pl_indice_body_expr(t)]
+        return []
+
+    def pl_metodo_default():
+        """Primer metodo que tiene al menos un personaje."""
+        for _label, clave in _PL_METODOS:
+            if pl_metodo_tags(clave):
+                return clave
+        return _PL_METODOS[0][1]
+
+    def _pl_ordenar(tags):
         orden = ("sayori", "natsuki", "yuri", "monika")
         vanilla = [t for t in orden if t in tags]
         resto = sorted(t for t in tags if t not in orden)
         return vanilla + resto
+
+    # Cache por metodo: la seleccion de fuente cambia una vez por sesion.
+    _PL_PERSONAJES_CACHE = {}
+
+    def pl_personajes():
+        """Tags del metodo activo (todos si no hay metodo, por compat)."""
+        metodo = pl_state.get("metodo") or ""
+        if metodo not in _PL_PERSONAJES_CACHE:
+            if metodo:
+                tags = set(pl_metodo_tags(metodo))
+            else:
+                tags = set()
+                tags |= set(t for t in _pl_sprites()
+                            if _pl_indice(t) or pl_cuerpos(t))
+                tags |= set(t for t in _pl_carpetas()
+                            if _pl_indice_archivos(t) or pl_cuerpos(t))
+                tags |= set(t for t in _pl_carpetas_body_expr()
+                            if _pl_indice_body_expr(t))
+                tags |= set(t for t in _pl_carpetas_outfit()
+                            if _pl_indice_outfit(t) or pl_cuerpos(t))
+            _PL_PERSONAJES_CACHE[metodo] = _pl_ordenar(tags)
+        return _PL_PERSONAJES_CACHE[metodo]
 
     @_pl_cacheado
     def pl_cuerpos(tag):
@@ -738,6 +773,7 @@ init python:
     pl_state = {
         "doki": "", "cuerpo": "", "outfit": "", "pose": 0,
         "cara": "", "trans": "t11", "variante": "Normal", "estado": "Normal", "zorder": 2, "fondo": "class", "open": "",
+        "metodo": "", "auto_zorder": False,
         "panel": True,
         # "Copiar en…": archivo destino, línea elegida y texto a insertar.
         "destino_archivo": "", "destino_linea": 0, "destino_texto": "",
@@ -758,6 +794,32 @@ init python:
             fondo=("class" if "class" in fondos else (fondos[0] if fondos else "")),
             open="")
         pl_initialized = True
+
+    def pl_elegir_metodo(metodo):
+        """Fija el metodo de carga de la sesion y arranca la seleccion."""
+        if not metodo:
+            return
+        pl_state["metodo"] = metodo
+        pl_state["auto_zorder"] = False
+        global pl_initialized
+        pl_initialized = False
+        pl_ensure_init()
+        renpy.restart_interaction()
+
+    def pl_cambiar_metodo():
+        """Vuelve al selector de metodo (sin cerrar PoseLab)."""
+        pl_state["metodo"] = ""
+        global pl_initialized
+        pl_initialized = False
+        renpy.restart_interaction()
+
+    def pl_auto_zorder(trans):
+        """Zorder heuristico: delante (3) si la pose esta a la derecha de la
+        referencia del preview (i22, x=880); detras (1) si no."""
+        slot = pl_slot_de(trans) or "11"
+        x = _PL_FOCUS_X.get(slot, 640)
+        ref_x = _PL_FOCUS_X.get("22", 880)
+        return 3 if x > ref_x else 1
 
     def pl_alternar_panel():
         """Muestra u oculta todas las ventanas flotantes."""
@@ -798,7 +860,9 @@ init python:
             "poses": poses, "pose": pose,
             "caras": caras, "cara": cara,
             "nombre": nombre, "fondo": pl_state["fondo"],
-            "trans": pl_state["trans"], "variante": pl_state["variante"], "zorder": pl_state["zorder"],
+            "trans": pl_state["trans"], "variante": pl_state["variante"],
+            "zorder": (pl_auto_zorder(pl_state["trans"])
+                       if pl_state.get("auto_zorder") else pl_state["zorder"]),
             "estado": estado, "estado_trans": pl_estado_trans(estado),
         }
 
@@ -856,14 +920,74 @@ init python:
         return [SetDict(pl_state, "pose", value), SetDict(pl_state, "cara", ""),
                 SetDict(pl_state, "open", "")]
 
+    def pl_choose_auto_zorder():
+        return [SetDict(pl_state, "auto_zorder", True), SetDict(pl_state, "open", "")]
+
+    def pl_choose_zorder(z):
+        return [SetDict(pl_state, "auto_zorder", False),
+                SetDict(pl_state, "zorder", z), SetDict(pl_state, "open", "")]
+
+    # ---- Presets con nombre (PL_PRESETS, ver pose_lab_presets.rpy) --------
+
+    def pl_presets():
+        """Presets definidos en PL_PRESETS, filtrados al metodo activo."""
+        try:
+            lista = PL_PRESETS
+        except NameError:
+            lista = []
+        lista = list(lista or [])
+        metodo = pl_state.get("metodo") or ""
+        if not metodo:
+            return lista
+        tags = set(pl_metodo_tags(metodo))
+        return [p for p in lista if p.get("doki") in tags]
+
+    def pl_variante_de(trans):
+        """Familia (Normal, Focus, ...) de un transform."""
+        for label, pref in _PL_FAMILIAS:
+            if trans.startswith(pref) and trans[len(pref):] in _PL_SLOTS:
+                return label
+        return "Normal"
+
+    def pl_aplicar_preset(p):
+        """Acciones para aplicar un preset (dict) al estado de PoseLab."""
+        acciones = []
+        for k in ("doki", "fondo", "zorder", "estado"):
+            if k in p:
+                acciones.append(SetDict(pl_state, k, p[k]))
+        if "trans" in p:
+            acciones.append(SetDict(pl_state, "trans", p["trans"]))
+            acciones.append(SetDict(pl_state, "variante", pl_variante_de(p["trans"])))
+        if p.get("cuerpo"):
+            acciones += [
+                SetDict(pl_state, "cuerpo", p["cuerpo"]),
+                SetDict(pl_state, "outfit", ""),
+                SetDict(pl_state, "pose", 0),
+                SetDict(pl_state, "cara", ""),
+            ]
+        else:
+            acciones += [
+                SetDict(pl_state, "cuerpo", ""),
+                SetDict(pl_state, "outfit", p.get("outfit", "")),
+                SetDict(pl_state, "pose", p.get("pose", 0)),
+                SetDict(pl_state, "cara", p.get("cara", "")),
+            ]
+        acciones.append(SetDict(pl_state, "open", ""))
+        return acciones
+
     def pl_menus(r):
         """Menús de la ventana de controles: (título, valor, clave, opciones)."""
-        menus = [
-            ("Personaje", pl_label(r["doki"]) or "—", "doki", [
-                (pl_label(d), pl_choose_doki(d), d == r["doki"])
-                for d in pl_personajes()
-            ]),
-        ]
+        menus = []
+        _presets = pl_presets()
+        if _presets:
+            menus.append(("Preset", "—", "preset", [
+                (p.get("nombre") or "preset", pl_aplicar_preset(p), False)
+                for p in _presets
+            ]))
+        menus.append(("Personaje", pl_label(r["doki"]) or "—", "doki", [
+            (pl_label(d), pl_choose_doki(d), d == r["doki"])
+            for d in pl_personajes()
+        ]))
         # Cuerpo completo: sección aparte, opcional.
         if r["cuerpos"]:
             actual = (pl_cuerpo_label(r["doki"], r["cuerpo"])
@@ -903,8 +1027,11 @@ init python:
             (f, pl_choose("fondo", f), f == r["fondo"]) for f in pl_fondos()
         ]))
         # Capa de la línea show (detrás/delante).
-        menus.append(("Zorder", str(pl_state["zorder"]), "zorder", [
-            (str(z), pl_choose("zorder", z), z == pl_state["zorder"])
+        menus.append(("Zorder", "Auto" if pl_state.get("auto_zorder") else str(pl_state["zorder"]), "zorder", [
+            ("Auto", pl_choose_auto_zorder(), pl_state.get("auto_zorder")),
+        ] + [
+            (str(z), pl_choose_zorder(z),
+             (not pl_state.get("auto_zorder")) and z == pl_state["zorder"])
             for z in _PL_ZORDERS
         ]))
         return menus
@@ -927,6 +1054,7 @@ init python:
         """Limpia todas las cachés de lectura (definiciones de sprites/carpetas)."""
         for c in _PL_CACHES:
             c.clear()
+        _PL_PERSONAJES_CACHE.clear()
 
     def pl_avisar_deteccion():
         """Toast al abrir: cuántos personajes hay y cuáles son nuevos."""

@@ -347,3 +347,43 @@ screen pl_huerfanas(tags=[]):
                 textbutton "Ahora no":
                     style "pl_copy"
                     action Hide("pl_huerfanas")
+
+
+# Selector de metodo de carga: se muestra antes de la herramienta. La sesion
+# trabaja con UNA fuente de sprites (definidos, carpeta, outfit o cuerpo+expr).
+screen pl_metodo():
+
+    default _sel = pl_metodo_default()
+
+    add Solid("#151515")
+
+    frame:
+        style "pl_destino_frame"
+        xalign 0.5
+        yalign 0.5
+        xsize 560
+
+        vbox:
+            spacing 12
+
+            text "PoseLab" style "pl_destino_title"
+            text "¿Cómo querés cargar los sprites en esta sesión?" style "pl_text"
+
+            vbox:
+                spacing 4
+                for _label, _clave in _PL_METODOS:
+                    $ _n = len(pl_metodo_tags(_clave))
+                    textbutton ("%s  (%d)" % (_label, _n)):
+                        style "pl_option"
+                        selected (_sel == _clave)
+                        sensitive (_n > 0)
+                        action SetScreenVariable("_sel", _clave)
+
+            hbox:
+                spacing 10
+                textbutton "Confirmar":
+                    style "pl_button"
+                    sensitive (len(pl_metodo_tags(_sel)) > 0)
+                    action Function(pl_elegir_metodo, _sel)
+
+            text "Podés cambiar de método después desde la barra." style "pl_hint"
